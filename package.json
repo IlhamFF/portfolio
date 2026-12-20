@@ -1,21 +1,7 @@
 {
-  "name": "portoku1",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "ilham-bohlam-portfolio",
+  "private": true,
   "scripts": {
-    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
-    "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
-    "optimize:images": "python scripts/optimize_images.py",
-    "optimize:videos": "python scripts/compress_videos.py",
-    "optimize": "npm run optimize:images && npm run optimize:videos"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "autoprefixer": "^10.4.19",
-    "postcss": "^8.4.38",
-    "tailwindcss": "^3.4.4"
+    "build": "cd bohlam-studio-v3 && npm run build"
   }
 }

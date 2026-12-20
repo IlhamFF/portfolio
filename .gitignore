@@ -29,3 +29,21 @@ videos/originals_backup/
 # Uncomment these after replacing originals with optimized versions:
 # images/hero-background.webp
 # images/profile.webp
+
+# Keep the earlier local project versions out of the GitHub main project.
+/bohlam-studio/
+/images/
+/videos/
+/js/
+/src/
+/dist/
+/.vscode/
+/scripts/
+/convert_images.py
+/index.html
+/package-lock.json
+/postcss.config.js
+/tailwind.config.js
+
+# Vercel builds this output from the v3 source.
+/bohlam-studio-v3/dist/
