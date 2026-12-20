@@ -32,12 +32,12 @@ function useSoftShadowTexture() {
   }, []);
 }
 
-const PHOTO_W = 2.16;
-const PHOTO_H = 1.44; // Exact 3:2 aspect ratio (minimal crop)
-const CARD_W = 2.3;
-const CARD_H = 1.86; // 3:2 photo + clean caption strip below
-const CARD_DEPTH = 0.095;
-const PHOTO_OFFSET_Y = 0.14;
+const PHOTO_W = 2.64;
+const PHOTO_H = 1.76; // Exact 3:2 aspect ratio (minimal crop)
+const CARD_W = 2.8;
+const CARD_H = 2.24; // 3:2 photo + clean caption strip below
+const CARD_DEPTH = 0.11;
+const PHOTO_OFFSET_Y = 0.17;
 
 /**
  * Compute continuous modular coverflow distance in [-total/2, total/2].
@@ -86,11 +86,11 @@ function GenreCoverflowCard({
     const absD = Math.abs(d);
     const sign = Math.sign(d);
 
-    // Classic 3D stacked coverflow curve (matches reference composition)
-    const targetX = d === 0 ? 0 : sign * Math.pow(absD, 0.78) * 1.56;
-    const targetZ = 0.85 - Math.pow(absD, 0.92) * 0.86;
-    const targetRotY = d === 0 ? 0 : -sign * Math.min(absD, 1.8) * 0.34;
-    const baseScale = Math.max(0.66, 1.08 - absD * 0.145);
+    // Classic 3D stacked coverflow curve — bold hero center card even before hover
+    const targetX = d === 0 ? 0 : sign * Math.pow(absD, 0.78) * 2.12;
+    const targetZ = 1.12 - Math.pow(absD, 0.88) * 1.04;
+    const targetRotY = d === 0 ? 0 : -sign * Math.min(absD, 1.8) * 0.36;
+    const baseScale = Math.max(0.62, 1.24 - Math.pow(absD, 0.72) * 0.32);
 
     if (outerRef.current) {
       outerRef.current.position.x = THREE.MathUtils.damp(outerRef.current.position.x, targetX, 8, dt);
@@ -99,9 +99,10 @@ function GenreCoverflowCard({
     }
 
     // Gentle living float (staggered wave per card)
-    const bob = Math.sin(t * 1.15 + index * 1.05) * 0.07;
-    const targetY = bob + (hovered ? 0.2 : 0);
-    const targetScale = baseScale * (hovered ? 1.07 : 1.0);
+    const bob = Math.sin(t * 1.15 + index * 1.05) * 0.065;
+    const targetY = bob + (hovered ? 0.14 : 0);
+    // Subtle hover grow since the active card is already big
+    const targetScale = baseScale * (hovered ? 1.045 : 1.0);
 
     // Dynamic lean from drag inertia + subtle breathing tilt
     const leanZ = THREE.MathUtils.clamp(velocity * 2.4, -0.16, 0.16) + Math.sin(t * 0.7 + index) * 0.02;
@@ -213,8 +214,8 @@ function GenreCoverflowCard({
           />
 
           {/* Clean matte caption bar below the 3:2 frame (no text covering the photo) */}
-          <mesh position={[0, -CARD_H / 2 + 0.19, 0.002]}>
-            <planeGeometry args={[CARD_W - 0.1, 0.34]} />
+          <mesh position={[0, -CARD_H / 2 + 0.22, 0.002]}>
+            <planeGeometry args={[CARD_W - 0.12, 0.38]} />
             <meshStandardMaterial
               color="#141311"
               roughness={0.65}
@@ -224,20 +225,20 @@ function GenreCoverflowCard({
           </mesh>
 
           <Text
-            position={[-CARD_W / 2 + 0.14, -CARD_H / 2 + 0.19, 0.012]}
-            fontSize={0.12}
+            position={[-CARD_W / 2 + 0.18, -CARD_H / 2 + 0.22, 0.012]}
+            fontSize={0.14}
             color="#F4EFE7"
             anchorX="left"
             anchorY="middle"
-            maxWidth={1.35}
+            maxWidth={1.65}
             material-side={THREE.FrontSide}
           >
             {genre.label}
           </Text>
 
           <Text
-            position={[CARD_W / 2 - 0.14, -CARD_H / 2 + 0.19, 0.012]}
-            fontSize={0.072}
+            position={[CARD_W / 2 - 0.18, -CARD_H / 2 + 0.22, 0.012]}
+            fontSize={0.082}
             color="#F08A38"
             anchorX="right"
             anchorY="middle"
@@ -414,7 +415,7 @@ export function PhotoOrbit3D({ genres, photos, onSelectGenre }) {
       <Canvas
         frameloop={inView ? 'always' : 'demand'}
         dpr={[1, 1.35]}
-        camera={{ position: [0, 0.24, 5.45], fov: 40 }}
+        camera={{ position: [0, 0.22, 6.4], fov: 40 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', stencil: false }}
       >
         {/* Studio lighting rig to accentuate the 3D card edges & bevels */}
